@@ -41,3 +41,9 @@ az role assignment create --assignee aya@$DOMAIN --role "Storage Blob Data Contr
 az ad user create --display-name "Ali Accountant" --user-principal-name ali@$DOMAIN --password "$PW"  --force-change-password-next-sign-in true -o table
 # Accountant Role: Reader on the floor (Resource Group)
 az role assignment create --assignee ali@$DOMAIN --role "Cost Management Reader" --scope $FLOOR -o table
+
+
+# Night guard: walks around at night and checks everything is in place
+az ad user create --display-name "Nora Nightguard" --user-principal-name nora@$DOMAIN \
+  --password "$PW" --force-change-password-next-sign-in true -o table
+az role assignment create --assignee nora@$DOMAIN --role Reader --scope $FLOOR -o table

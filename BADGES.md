@@ -4,5 +4,6 @@
 | Aya | Pet Sitter | Reader | Storage Account (Storeroom:storeroomasma3467) | Allows the Aya sitter to find and see the storage account without modifying the account. |
 | Aya | Pet Sitter | Storage Blob Data Contributor | Container (Fridge) | Allows the Aya sitter to read, add, and remove food inside the fridge only. |
 | Ali | Accountant | Cost Management Reader | Resource Group (Floor:rg-floor-asma) | Allows the Ali accountant to see cost information in the floor without managing or changing resources. |
+| Nora | Night guard | Reader | The floor | Needs to check the storage room at night |
 
 
