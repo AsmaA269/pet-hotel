@@ -47,3 +47,8 @@ az role assignment create --assignee ali@$DOMAIN --role "Cost Management Reader"
 az ad user create --display-name "Sami Delivery" --user-principal-name sami@$DOMAIN --password "$PW" --force-change-password-next-sign-in true -o table
  #Delivery helper Role : put food in the fridge only
 az role assignment create --assignee sami@$DOMAIN --role "Storage Blob Data Contributor" --scope "$FRIDGE" -o table
+
+# Night guard: walks around at night and checks everything is in place
+az ad user create --display-name "Nora Nightguard" --user-principal-name nora@$DOMAIN \
+  --password "$PW" --force-change-password-next-sign-in true -o table
+az role assignment create --assignee nora@$DOMAIN --role Reader --scope $FLOOR -o table
