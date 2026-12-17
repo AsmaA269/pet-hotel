@@ -41,3 +41,9 @@ az role assignment create --assignee aya@$DOMAIN --role "Storage Blob Data Contr
 az ad user create --display-name "Ali Accountant" --user-principal-name ali@$DOMAIN --password "$PW"  --force-change-password-next-sign-in true -o table
 # Accountant Role: Reader on the floor (Resource Group)
 az role assignment create --assignee ali@$DOMAIN --role "Cost Management Reader" --scope $FLOOR -o table
+
+
+# Create Delivery helper staff (Sami)
+az ad user create --display-name "Sami Delivery" --user-principal-name sami@$DOMAIN --password "$PW" --force-change-password-next-sign-in true -o table
+ #Delivery helper Role : put food in the fridge only
+az role assignment create --assignee sami@$DOMAIN --role "Storage Blob Data Contributor" --scope "$FRIDGE" -o table
