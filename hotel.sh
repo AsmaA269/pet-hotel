@@ -43,6 +43,11 @@ az ad user create --display-name "Ali Accountant" --user-principal-name ali@$DOM
 az role assignment create --assignee ali@$DOMAIN --role "Cost Management Reader" --scope $FLOOR -o table
 
 
+# Create Delivery helper staff (Sami)
+az ad user create --display-name "Sami Delivery" --user-principal-name sami@$DOMAIN --password "$PW" --force-change-password-next-sign-in true -o table
+ #Delivery helper Role : put food in the fridge only
+az role assignment create --assignee sami@$DOMAIN --role "Storage Blob Data Contributor" --scope "$FRIDGE" -o table
+
 # Night guard: walks around at night and checks everything is in place
 az ad user create --display-name "Nora Nightguard" --user-principal-name nora@$DOMAIN \
   --password "$PW" --force-change-password-next-sign-in true -o table
